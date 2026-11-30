@@ -49,10 +49,15 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
             play_button -> { startPlay() }
             leaderboard_button -> { openLeaderboard() }
 //            play -> {  }
-            R.id.home -> { setContentView(R.layout.activity_main) }
+            R.id.home -> { setContentView(R.layout.activity_main)
+                playButton = findViewById<TextView>(play_button)
+                leaderboardButton = findViewById<TextView>(leaderboard_button)
+                leaderboardButton.setOnClickListener(this)
+                playButton.setOnClickListener(this)}
 
         }
     }
+
 
     fun startPlay(){
         var intent = Intent(this, Game::class.java)

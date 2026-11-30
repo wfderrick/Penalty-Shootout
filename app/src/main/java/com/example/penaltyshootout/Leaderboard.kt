@@ -19,7 +19,7 @@ import org.json.JSONArray
 
 class Leaderboard : ValueEventListener, Thread {
 
-    private var leaderboard : List<List<String>> = listOf(listOf("", "", ""))
+    private var leaderboard : List<List<String>> = listOf(listOf("0", "0", "0"))
     private lateinit var activity : MainActivity
     private var retrieved : Boolean = false
     private var databaseRef : DatabaseReference
@@ -30,7 +30,9 @@ class Leaderboard : ValueEventListener, Thread {
     }
     override fun run(){
         val snapshot = Tasks.await(databaseRef.get())
-        leaderboard = snapshot.value as List<List<String>>
+        if (snapshot.value != null){
+            leaderboard = snapshot.value as List<List<String>>
+        }
     }
 
     fun checkDataRetrieval() : Boolean{
@@ -38,7 +40,9 @@ class Leaderboard : ValueEventListener, Thread {
     }
 
     override fun onDataChange(snapshot: DataSnapshot) {
-        leaderboard = snapshot.value as List<List<String>>
+        if (snapshot.value != null) {
+            leaderboard = snapshot.value as List<List<String>>
+        }
     }
 
     override fun onCancelled(error: DatabaseError) {
@@ -53,17 +57,23 @@ class Leaderboard : ValueEventListener, Thread {
         var editable = leaderboard.toMutableList()
         var result = editable
         var i = 0
-        while (i < leaderboard.size){
-            if (score > editable[i][2].toInt()){
-                result = (editable.subList(0, i) + arrayOf("0", username, score.toString()) + editable.subList(i, leaderboard.size))  as MutableList<List<String>>
-                break
+            while (i < leaderboard.size) {
+                if (score > editable[i][2].toInt()) {
+                    result = (editable.subList(0, i) + listOf(listOf(
+                        "0",
+                        username,
+                        score.toString()
+                    )) + editable.subList(i, leaderboard.size)) as MutableList<List<String>>
+                    break
+                }
+                i++
             }
-            i++
-        }
-        if (result.size > 20){
-            result = result.subList(0, result.size - 1)
-        }
+            if (result.size > 20) {
+                result = result.subList(0, result.size - 1)
+            }
+
         ref.setValue(result)
+
     }
 
 
