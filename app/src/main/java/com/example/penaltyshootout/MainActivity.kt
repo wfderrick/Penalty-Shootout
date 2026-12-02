@@ -55,8 +55,8 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
                 playButton = findViewById<TextView>(play_button)
                 leaderboardButton = findViewById<TextView>(leaderboard_button)
                 leaderboardButton.setOnClickListener(this)
-                playButton.setOnClickListener(this)}
-
+                playButton.setOnClickListener(this)
+                findViewById<TextView>(R.id.settings_button).setOnClickListener(this)}
             R.id.settings_button -> {
                 startActivity(Intent(this, SettingsActivity::class.java))
             }
@@ -82,6 +82,5 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
             getRes = List<List<String>>(20, {List<String>(3, {"0"})})
         }
         recyclerView.adapter = MyAdapter(getRes)
->>>>>>> alex-settings-results
     }
 }
