@@ -47,6 +47,14 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
         setContentView(R.layout.leaderboard)
         recyclerView = findViewById(id.recyclerView)
         recyclerView.layoutManager = LinearLayoutManager(this)
+<<<<<<< Updated upstream
         recyclerView.adapter = MyAdapter(emptyList<ItemModel>())
+=======
+        var getRes = leaderboard.getLeaderboard()
+        if(getRes.get(0).get(1) == ""){
+            getRes = List<List<String>>(20, {List<String>(3, {"0"})})
+        }
+        recyclerView.adapter = MyAdapter(getRes)
+>>>>>>> Stashed changes
     }
 }
