@@ -16,6 +16,7 @@ import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.FirebaseDatabase
 import org.json.JSONArray
 import kotlin.collections.toMutableList
+import kotlin.jvm.java
 
 class MainActivity : AppCompatActivity(), View.OnClickListener {
 
@@ -42,6 +43,7 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
         leaderboardButton = findViewById<TextView>(leaderboard_button)
         leaderboardButton.setOnClickListener(this)
         playButton.setOnClickListener(this)
+        findViewById<TextView>(R.id.settings_button).setOnClickListener(this)
     }
 
     override fun onClick(v : View?){
@@ -55,6 +57,9 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
                 leaderboardButton.setOnClickListener(this)
                 playButton.setOnClickListener(this)}
 
+            R.id.settings_button -> {
+                startActivity(Intent(this, SettingsActivity::class.java))
+            }
         }
     }
 
@@ -77,6 +82,6 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
             getRes = List<List<String>>(20, {List<String>(3, {"0"})})
         }
         recyclerView.adapter = MyAdapter(getRes)
-
+>>>>>>> alex-settings-results
     }
 }
