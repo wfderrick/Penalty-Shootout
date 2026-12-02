@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.penaltyshootout.R.id
 import com.example.penaltyshootout.R.id.*
+import kotlin.jvm.java
 
 class MainActivity : AppCompatActivity(), View.OnClickListener {
 
@@ -24,12 +25,16 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
         leaderboardButton = findViewById<TextView>(leaderboard_button)
         leaderboardButton.setOnClickListener(this)
         playButton.setOnClickListener(this)
+        findViewById<TextView>(R.id.settings_button).setOnClickListener(this)
     }
 
     override fun onClick(v : View?){
         when (v?.id){
             play_button -> { startPlay() }
             leaderboard_button -> { openLeaderboard() }
+            R.id.settings_button -> {
+                startActivity(Intent(this, SettingsActivity::class.java))
+            }
         }
     }
 
@@ -42,6 +47,6 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
         setContentView(R.layout.leaderboard)
         recyclerView = findViewById(id.recyclerView)
         recyclerView.layoutManager = LinearLayoutManager(this)
-        recyclerView.adapter = MyAdapter(leaderboard.get)
+        recyclerView.adapter = MyAdapter(emptyList<ItemModel>())
     }
 }
