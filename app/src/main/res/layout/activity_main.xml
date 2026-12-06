@@ -5,42 +5,73 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#101D18"
     tools:context=".MainActivity">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Penalty Shoutout!"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="30dp"
-        android:textSize="32dp"
-        android:id="@+id/title"
-        />
 
-    <Button
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_centerHorizontal="true"
-        android:text="Play"
-        android:layout_below="@id/title"
-        android:layout_marginTop="30dp"
-        android:id="@+id/play_button"/>
+        android:layout_above="@id/ad_view"
+        android:layout_alignParentTop="true"
+        android:layout_marginHorizontal="28dp"
+        android:layout_marginBottom="25dp"
+        android:orientation="vertical"
+        android:gravity="center">
 
-    <Button
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_centerHorizontal="true"
-        android:text="LeaderBoard"
-        android:layout_marginTop="30dp"
-        android:layout_below="@id/play_button"
-        android:id="@+id/leaderboard_button"/>
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PENALTY SHOOTOUT!"
+            android:textColor="#FFFFFF"
+            android:textSize="38sp"
+            android:textStyle="bold"
+            android:gravity="center"/>
 
-    <Button
-        android:id="@+id/settings_button"
-        android:layout_width="wrap_content"
+        <Button
+            android:id="@+id/play_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="PLAY"
+            android:textStyle="bold"
+            android:textSize="24sp"
+            android:textColor="#10251A"
+            android:backgroundTint="#36C977"
+            android:layout_marginTop="350dp"
+            android:layout_marginHorizontal="15dp"
+            android:paddingVertical="12dp"/>
+
+        <Button
+            android:id="@+id/leaderboard_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="LEADERBOARD"
+            android:textStyle="bold"
+            android:textSize="20sp"
+            android:backgroundTint="#293D34"
+            android:layout_marginTop="10dp"
+            android:layout_marginHorizontal="20dp"
+            android:paddingVertical="10dp"/>
+
+        <Button
+            android:id="@+id/settings_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="PLAYER SETTINGS"
+            android:textStyle="bold"
+            android:textSize="20sp"
+            android:backgroundTint="#293D34"
+            android:layout_marginTop="10dp"
+            android:layout_marginHorizontal="20dp"
+            android:paddingVertical="10dp"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/ad_view"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/leaderboard_button"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="30dp"
-        android:text="Player Settings" />
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"/>
 </RelativeLayout>

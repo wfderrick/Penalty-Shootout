@@ -6,12 +6,16 @@ import android.content.SharedPreferences
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.penaltyshootout.R.id
 import com.example.penaltyshootout.R.id.*
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdSize
+import com.google.android.gms.ads.AdView
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.FirebaseDatabase
 import org.json.JSONArray
@@ -44,6 +48,18 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
         leaderboardButton.setOnClickListener(this)
         playButton.setOnClickListener(this)
         findViewById<TextView>(R.id.settings_button).setOnClickListener(this)
+
+        var adView = AdView(this)
+        var adSize = AdSize(AdSize.FULL_WIDTH, AdSize.AUTO_HEIGHT)
+        adView.setAdSize(adSize)
+        var adUnitId = "ca-app-pub-3940256099942544/6300978111"
+        adView.adUnitId = adUnitId
+        var build = AdRequest.Builder()
+        build.addKeyword("sports").addKeyword("soccer")
+        var request = build.build()
+        var adLayout = findViewById<LinearLayout>(R.id.ad_view)
+        adLayout.addView(adView)
+        adView.loadAd(request)
     }
 
     override fun onClick(v : View?){
