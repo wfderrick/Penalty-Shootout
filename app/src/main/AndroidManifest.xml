@@ -31,7 +31,9 @@
         <activity
             android:name=".SettingsActivity"
             android:exported="false" />
-
+        <activity
+            android:name=".GameActivity"
+            android:exported="false" />
         <activity
             android:name=".ResultsActivity"
             android:exported="false" />
