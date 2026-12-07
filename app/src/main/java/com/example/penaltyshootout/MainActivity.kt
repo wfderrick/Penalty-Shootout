@@ -81,7 +81,7 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
 
 
     fun startPlay(){
-        var intent = Intent(this, Game::class.java)
+        var intent = Intent(this, GameActivity::class.java)
         startActivity(intent)
     }
 
