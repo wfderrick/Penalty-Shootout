@@ -6,10 +6,17 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.view.MotionEvent
 import android.view.View
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 
 class GameView : View {
     private val game: Game
     private val paint: Paint = Paint()
+
+    private val background: Bitmap =
+        BitmapFactory.decodeResource(resources, R.drawable.background1)
+
+    private val backgroundRect: RectF = RectF()
 
     private val goal: RectF = RectF()
     private val nextButton: RectF = RectF()
@@ -23,10 +30,10 @@ class GameView : View {
         super.onDraw(canvas)
 
         goal.set(
-            width * 0.08f,
-            height * 0.30f,
-            width * 0.92f,
-            height * 0.61f
+            width * 0.067f,
+            height * 0.55f,
+            width * 0.933f,
+            height * 0.69f
         )
 
         nextButton.set(
@@ -36,7 +43,10 @@ class GameView : View {
             height * 0.92f
         )
 
-        canvas.drawColor(Color.rgb(28, 112, 60))
+        //check
+        backgroundRect.set(0f, 0f, width.toFloat(), height.toFloat())
+        paint.color = Color.WHITE
+        canvas.drawBitmap(background, null, backgroundRect, paint)
 
         paint.style = Paint.Style.FILL
         paint.color = Color.WHITE
@@ -66,27 +76,6 @@ class GameView : View {
             paint
         )
 
-        paint.color = Color.rgb(12, 65, 37)
-        canvas.drawRect(goal, paint)
-
-        paint.color = Color.rgb(130, 175, 145)
-        paint.strokeWidth = 2f
-
-        for (i in 1 until 6) {
-            var x: Float = goal.left + goal.width() * i / 6f
-            canvas.drawLine(x, goal.top, x, goal.bottom, paint)
-        }
-
-        for (i in 1 until 4) {
-            var y: Float = goal.top + goal.height() * i / 4f
-            canvas.drawLine(goal.left, y, goal.right, y, paint)
-        }
-
-        paint.style = Paint.Style.STROKE
-        paint.color = Color.WHITE
-        paint.strokeWidth = width * 0.014f
-        canvas.drawRect(goal, paint)
-        paint.style = Paint.Style.FILL
 
         var keeperX: Float = goal.left +
                 goal.width() * (game.getKeeperSection() + 0.5f) / 3f

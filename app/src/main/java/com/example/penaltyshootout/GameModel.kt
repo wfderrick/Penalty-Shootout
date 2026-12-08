@@ -16,7 +16,7 @@ class GameModel {
         keeperSection = (0..2).random()
 
         var outcome : String = "Miss"
-
+        // basically divides the goal into 3rds and checks if the shot 3rd matches keeper third
         if (x >= 0f && x <= 1f && y >= 0f && y <= 1f) {
             var shotSection : Int = 1
 
@@ -75,7 +75,6 @@ class GameModel {
     fun isRoundFinished() : Boolean {
         return outcomes.size == 5
     }
-
     fun getKeeperSection() : Int {
         return keeperSection
     }
@@ -83,7 +82,6 @@ class GameModel {
     fun getTargetX() : Float {
         return targetX
     }
-
     fun getTargetY() : Float {
         return targetY
     }

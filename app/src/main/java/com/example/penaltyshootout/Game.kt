@@ -31,6 +31,12 @@ class Game : AppCompatActivity() {
         if (model.isRoundFinished()) {
             finishedRound = model.getRoundResult(settings.getPlayerName())
 
+            MainActivity.leaderboard.newScore(
+                settings.getPlayerName(),
+                model.getGoals(),
+                MainActivity.databaseRef
+            )
+
             var intent : Intent = Intent(this, ResultsActivity::class.java)
             startActivity(intent)
             finish()

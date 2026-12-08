@@ -24,18 +24,23 @@ import kotlin.jvm.java
 
 class MainActivity : AppCompatActivity(), View.OnClickListener {
 
-    private lateinit var leaderboard : Leaderboard
+//    private lateinit var leaderboard : Leaderboard
     private lateinit var leaderboardButton : TextView
     private lateinit var home : TextView
     private lateinit var play : TextView
     private lateinit var playButton : TextView
     private lateinit var recyclerView : RecyclerView
-    private lateinit var databaseRef : DatabaseReference
+//    private lateinit var databaseRef : DatabaseReference
     private lateinit var pref : SharedPreferences
 
 
+    companion object {
+        lateinit var leaderboard: Leaderboard
+        lateinit var databaseRef: DatabaseReference
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         pref = this.getSharedPreferences(this.packageName + "_preferences", Context.MODE_PRIVATE )

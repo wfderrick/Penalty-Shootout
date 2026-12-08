@@ -14,22 +14,19 @@ class ResultsActivity : AppCompatActivity(), View.OnClickListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val playerName = intent.getStringExtra(RoundResult.EXTRA_PLAYER_NAME)
-        val outcomes = intent.getStringArrayExtra(RoundResult.EXTRA_OUTCOMES)
+        var finished: RoundResult? = Game.finishedRound
 
-        if (playerName == null || outcomes == null) {
-            Toast.makeText(this, "No round results available.", Toast.LENGTH_SHORT).show()
+        if (finished == null) {
+            Toast.makeText(
+                this,
+                "No round results available.",
+                Toast.LENGTH_SHORT
+            ).show()
             finish()
             return
         }
 
-        try {
-            round = RoundResult(playerName, outcomes)
-        } catch (error: IllegalArgumentException) {
-            Toast.makeText(this, "Invalid round results.", Toast.LENGTH_SHORT).show()
-            finish()
-            return
-        }
+        round = finished
 
         setContentView(R.layout.activity_results)
         val playerText = findViewById<TextView>(R.id.result_player)
