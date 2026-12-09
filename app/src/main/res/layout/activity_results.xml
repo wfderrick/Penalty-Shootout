@@ -56,6 +56,13 @@
             android:textSize="18sp" />
 
         <Button
+            android:id="@+id/share_score_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Share Score" />
+
+        <Button
             android:id="@+id/replay_button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
