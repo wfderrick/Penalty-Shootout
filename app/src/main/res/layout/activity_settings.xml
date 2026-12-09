@@ -8,21 +8,29 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="24dp"
+        android:background="#031b10"
+        android:theme="@style/GameControls">
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Player Settings"
+            android:text="PLAYER SETTINGS"
             android:textSize="28sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:gravity="center"
+            android:layout_marginTop="24dp"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="48dp"
             android:labelFor="@+id/player_name"
-            android:text="Player name" />
+            android:text="PLAYER NAME"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"/>
 
         <EditText
             android:id="@+id/player_name"
@@ -32,14 +40,19 @@
             android:inputType="textPersonName"
             android:maxLength="20"
             android:maxLines="1"
-            android:minHeight="48dp" />
+            android:minHeight="48dp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#FFFFFF"
+            android:textColorHint="#FFFFFF"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Jersey color"
-            android:textSize="18sp" />
+            android:text="JERSEY COLOR"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="20sp"/>
 
         <RadioGroup
             android:id="@+id/jersey_group"
@@ -52,14 +65,16 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:minHeight="48dp"
-                android:text="Blue" />
+                android:text="Blue"
+                android:textColor="#FFFFFF"/>
 
             <RadioButton
                 android:id="@+id/red_jersey"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:minHeight="48dp"
-                android:text="Red" />
+                android:text="Red"
+                android:textColor="#FFFFFF" />
         </RadioGroup>
 
         <CheckBox
@@ -68,13 +83,20 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:minHeight="48dp"
-            android:text="Sound enabled" />
+            android:textColor="#FFFFFF"
+            android:text="Sound enabled"/>
 
         <Button
             android:id="@+id/save_settings"
+            android:text="Save and Return"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:text="Save and Return" />
+            android:textStyle="bold"
+            android:textSize="24sp"
+            android:textColor="#10251A"
+            android:backgroundTint="#36C977"
+            android:layout_marginTop="150dp"
+            android:layout_marginHorizontal="15dp"
+            android:paddingVertical="12dp"/>
     </LinearLayout>
 </ScrollView>

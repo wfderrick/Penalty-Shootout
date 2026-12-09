@@ -1,16 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#031b10">
     <Button
-        android:text="Home"
-        android:id="@+id/home"
-        android:layout_width="wrap_content"
+        android:text="PLAY"
+        android:id="@+id/play"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_toLeftOf="@id/center"
-        android:padding="8dp"
-        android:layout_marginRight="10dp"
-    />
+        android:textStyle="bold"
+        android:textSize="20sp"
+        android:textColor="#10251A"
+        android:backgroundTint="#36C977"
+        android:layout_marginTop="30dp"
+        android:layout_marginHorizontal="15dp"
+        android:paddingVertical="10dp"/>
     <TextView
         android:id="@+id/center"
         android:layout_width="wrap_content"
@@ -19,19 +24,24 @@
         android:layout_centerHorizontal="true"
         />
     <Button
-        android:text="Play"
-        android:id="@+id/play"
-        android:layout_width="wrap_content"
+        android:text="HOME"
+        android:id="@+id/home"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_toRightOf="@id/center"
-        android:padding="8dp"
-        android:layout_marginLeft="10dp"
-        />
+        android:textStyle="bold"
+        android:textSize="20sp"
+        android:backgroundTint="#293D34"
+        android:layout_marginTop="30dp"
+        android:layout_marginHorizontal="20dp"
+        android:paddingVertical="10dp"/>
+
     <androidx.recyclerview.widget.RecyclerView
         android:layout_below="@id/home"
         android:id="@+id/recyclerView"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:padding="8dp"
-        android:clipToPadding="false" />
+        android:clipToPadding="false"
+        android:layout_marginTop="20dp"/>
 </RelativeLayout>

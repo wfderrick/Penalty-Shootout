@@ -6,4 +6,12 @@
     </style>
 
     <style name="Theme.PenaltyShootout" parent="Base.Theme.PenaltyShootout" />
+
+    <style name="GameControls" parent="">
+        <item name="colorPrimary">#36C977</item>
+        <item name="colorOnSurface">#FFFFFF</item>
+        <item name="colorOnSurfaceVariant">#FFFFFF</item>
+        <item name="colorControlNormal">#FFFFFF</item>
+        <item name="colorControlActivated">#36C977</item>
+    </style>
 </resources>
