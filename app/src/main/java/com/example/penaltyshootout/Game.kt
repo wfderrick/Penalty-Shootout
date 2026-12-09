@@ -9,11 +9,13 @@ class Game : AppCompatActivity() {
     private lateinit var settings : PlayerSettings
     private lateinit var model : GameModel
 
+
     override fun onCreate(savedInstanceState : Bundle?) {
         super.onCreate(savedInstanceState)
-
         settings = PlayerSettings(this)
-        model = GameModel()
+        val volume = settings.getSoundProgress().coerceIn(0, 100) / 100f
+        model = GameModel(this, volume)
+        model.loadSounds()
         gameView = GameView(this)
         setContentView(gameView)
     }
@@ -89,5 +91,6 @@ class Game : AppCompatActivity() {
 
     companion object {
         var finishedRound: RoundResult? = null
+
     }
 }

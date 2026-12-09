@@ -1,12 +1,28 @@
 package com.example.penaltyshootout
 
-class GameModel {
+import android.content.Context
+import android.media.SoundPool
+
+class GameModel() {
+    private lateinit var context : Context
+    private var volume = 0F
     private var outcomes : ArrayList<String> = ArrayList()
     private var keeperSection : Int = 1
     private var targetX : Float = -1f
     private var targetY : Float = -1f
     private var waitingForNext : Boolean = false
+    private var soundPool = SoundPool.Builder().build()
+    private var goalSound : Int = 0
+    private var savedSound : Int = 0
 
+    constructor(context : Context, volume : Float) : this() {
+        this.context = context
+        this.volume = volume
+    }
+    fun loadSounds(){
+        goalSound = soundPool.load(context, R.raw.cheer, 1)
+        savedSound = soundPool.load(context, R.raw.sad, 1)
+    }
     fun shoot (x : Float , y : Float) {
         if (waitingForNext || outcomes.size >= 5) {
             return
@@ -25,10 +41,13 @@ class GameModel {
             else if (x > 2f / 3f)
                 shotSection = 2
 
-            if (shotSection == keeperSection)
+            if (shotSection == keeperSection) {
                 outcome = "Saved"
-            else
+                soundPool.play(savedSound, volume, volume, 1, 0, 1f)
+            }else {
                 outcome = "Goal"
+                soundPool.play(goalSound, volume, volume, 1, 0, 1f)
+            }
         }
         outcomes.add(outcome)
         waitingForNext = true

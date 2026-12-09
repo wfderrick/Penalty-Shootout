@@ -1,5 +1,6 @@
 package com.example.penaltyshootout
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -8,18 +9,16 @@ import android.util.Log
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.penaltyshootout.R.id
 import com.example.penaltyshootout.R.id.*
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.FirebaseDatabase
-import org.json.JSONArray
-import kotlin.collections.toMutableList
 import kotlin.jvm.java
 
 class MainActivity : AppCompatActivity(), View.OnClickListener {
@@ -30,9 +29,15 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
     private lateinit var play : TextView
     private lateinit var playButton : TextView
     private lateinit var recyclerView : RecyclerView
-//    private lateinit var databaseRef : DatabaseReference
     private lateinit var pref : SharedPreferences
-
+    private val secondActivityLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val returnedIntent = result.data
+            val reply = returnedIntent?.getStringExtra("EXTRA_REPLY") ?: "No reply"
+        }
+    }
 
     companion object {
         lateinit var leaderboard: Leaderboard

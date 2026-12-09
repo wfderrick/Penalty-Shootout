@@ -20,11 +20,11 @@ class PlayerSettings(context: Context) {
         return Color.RED
     }
 
-    fun isSoundEnabled(): Boolean {
-        return preferences.getBoolean("sound_enabled", true)
+    fun getSoundProgress(): Int {
+        return preferences.getInt("sound_progress", 50)
     }
 
-    fun saveSettings(name: String, blueJersey: Boolean, soundEnabled: Boolean) {
+    fun saveSettings(name: String, blueJersey: Boolean, soundProgress: Int) {
         var savedName = name.trim()
         if (savedName.isEmpty()) {
             savedName = "Player"
@@ -33,7 +33,7 @@ class PlayerSettings(context: Context) {
         val editor = preferences.edit()
         editor.putString("player_name", savedName)
         editor.putBoolean("blue_jersey", blueJersey)
-        editor.putBoolean("sound_enabled", soundEnabled)
+        editor.putInt("sound_progress", soundProgress)
         editor.apply()
     }
 }
