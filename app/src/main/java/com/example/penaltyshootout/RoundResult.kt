@@ -33,6 +33,10 @@ class RoundResult(private val playerName: String, shotOutcomes: Array<String>) {
         return goals
     }
 
+    fun getShareMessage() : String {
+        return getPlayerName() + " scored " + getGoals().toString() + " goals in Penalty Shootout. Can you beat my score?"
+    }
+
     fun getShotCount(): Int {
         return outcomes.size
     }

@@ -76,7 +76,7 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
         when (v?.id){
             play_button -> { startPlay() }
             leaderboard_button -> { openLeaderboard() }
-//            play -> {  }
+            R.id.play -> { startPlay() }
             R.id.home -> { setContentView(R.layout.activity_main)
                 playButton = findViewById<TextView>(play_button)
                 leaderboardButton = findViewById<TextView>(leaderboard_button)
