@@ -49,7 +49,7 @@ class GameView : View {
         canvas.drawBitmap(background, null, backgroundRect, paint)
 
         paint.style = Paint.Style.FILL
-        paint.color = Color.WHITE
+        paint.color = Color.BLACK
         paint.textAlign = Paint.Align.CENTER
         paint.textSize = width * 0.065f
 
