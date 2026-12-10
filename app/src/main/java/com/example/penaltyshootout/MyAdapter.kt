@@ -27,6 +27,6 @@ class MyAdapter(private val itemList : List<List<String>>) : RecyclerView.Adapte
         holder.score.text = item[2]
     }
 
-    override fun getItemCount(): Int = itemList.size
+    override fun getItemCount(): Int = minOf(itemList.size, 10)
 
 }

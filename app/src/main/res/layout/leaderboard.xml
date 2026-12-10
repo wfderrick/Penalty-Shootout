@@ -13,7 +13,7 @@
         android:textSize="20sp"
         android:textColor="#10251A"
         android:backgroundTint="#36C977"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="50dp"
         android:layout_marginHorizontal="15dp"
         android:paddingVertical="10dp"/>
     <TextView
@@ -32,7 +32,7 @@
         android:textStyle="bold"
         android:textSize="20sp"
         android:backgroundTint="#293D34"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="50dp"
         android:layout_marginHorizontal="20dp"
         android:paddingVertical="10dp"/>
 
@@ -43,5 +43,5 @@
         android:layout_height="match_parent"
         android:padding="8dp"
         android:clipToPadding="false"
-        android:layout_marginTop="20dp"/>
+        android:layout_marginTop="60dp"/>
 </RelativeLayout>
