@@ -1,6 +1,5 @@
 package com.example.penaltyshootout
 
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -9,7 +8,6 @@ import android.util.Log
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -30,15 +28,6 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
     private lateinit var playButton : TextView
     private lateinit var recyclerView : RecyclerView
     private lateinit var pref : SharedPreferences
-    private val secondActivityLauncher = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        if (result.resultCode == Activity.RESULT_OK) {
-            val returnedIntent = result.data
-            val reply = returnedIntent?.getStringExtra("EXTRA_REPLY") ?: "No reply"
-        }
-    }
-
     companion object {
         lateinit var leaderboard: Leaderboard
         lateinit var databaseRef: DatabaseReference
@@ -60,13 +49,9 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
         findViewById<TextView>(R.id.settings_button).setOnClickListener(this)
 
         var adView = AdView(this)
-        var adSize = AdSize(AdSize.FULL_WIDTH, AdSize.AUTO_HEIGHT)
-        adView.setAdSize(adSize)
-        var adUnitId = "ca-app-pub-3940256099942544/6300978111"
-        adView.adUnitId = adUnitId
-        var build = AdRequest.Builder()
-        build.addKeyword("sports").addKeyword("soccer")
-        var request = build.build()
+        adView.setAdSize(AdSize(AdSize.FULL_WIDTH, AdSize.AUTO_HEIGHT))
+        adView.adUnitId = "ca-app-pub-3940256099942544/6300978111"
+        var request =  AdRequest.Builder().addKeyword("sports").addKeyword("soccer").build()
         var adLayout = findViewById<LinearLayout>(R.id.ad_view)
         adLayout.addView(adView)
         adView.loadAd(request)
@@ -82,7 +67,14 @@ class MainActivity : AppCompatActivity(), View.OnClickListener {
                 leaderboardButton = findViewById<TextView>(leaderboard_button)
                 leaderboardButton.setOnClickListener(this)
                 playButton.setOnClickListener(this)
-                findViewById<TextView>(R.id.settings_button).setOnClickListener(this)}
+                findViewById<TextView>(R.id.settings_button).setOnClickListener(this)
+                var adView = AdView(this)
+                adView.setAdSize(AdSize(AdSize.FULL_WIDTH, AdSize.AUTO_HEIGHT))
+                adView.adUnitId = "ca-app-pub-3940256099942544/6300978111"
+                var request =  AdRequest.Builder().addKeyword("sports").addKeyword("soccer").build()
+                var adLayout = findViewById<LinearLayout>(R.id.ad_view)
+                adLayout.addView(adView)
+                adView.loadAd(request)}
             R.id.settings_button -> {
                 startActivity(Intent(this, SettingsActivity::class.java))
             }
